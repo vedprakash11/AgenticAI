@@ -33,10 +33,15 @@ AgenticAI/
 │   └── calendar_tools.py  # get_calendar_schedule, add_calendar_reminder, get_holidays
 ├── integrations/         # External services
 │   └── google_calendar.py # Calendar API (credentials, token, events, holidays)
-├── utils/                 # Shared config, exceptions, logging
-│   ├── config.py          # Env vars, paths, limits (no hardcoded secrets)
-│   ├── exceptions.py      # AssistantError, ConfigError, ToolError, CalendarError
-│   └── logging_config.py # Structured logging (console + optional file)
+├── utils/                 # Shared config, exceptions, logging, scaling
+│   ├── config.py          # Env vars, paths, limits (secrets via get_secret)
+│   ├── exceptions.py     # AssistantError, ConfigError, ToolError, CalendarError
+│   ├── logging_config.py # Structured logging (console + optional file)
+│   ├── cache.py           # TTL cache (e.g. weather by location)
+│   ├── retry.py           # Exponential backoff for API calls
+│   ├── metrics.py         # Tool invocation counts and latency
+│   ├── secrets.py         # Pluggable secrets (env or production provider)
+│   └── validation.py     # Date/time validation for tool args
 ├── tests/                 # Unit tests
 │   ├── conftest.py        # Path setup
 │   ├── test_config.py     # Config and get_env
@@ -119,10 +124,10 @@ Tests cover config, prompts, state, and tools (compound_interest, get_datetime).
 
 ---
 
-## Suggested next steps for scaling
+## Scaling features (implemented)
 
-- **Caching**: Cache weather results by location for a short TTL to reduce API calls.
-- **Rate limiting**: Add rate limits or backoff for Groq/OpenWeatherMap if you hit quotas.
-- **Observability**: Add metrics (e.g. tool call counts, latency) and optional tracing.
-- **Secrets**: In production, use a secrets manager instead of `.env` for API keys.
-- **Tool schema validation**: Validate tool args (e.g. date format) before calling the LLM to reduce bad tool calls.
+- **Caching** — Weather results are cached by location for 10 minutes (`utils/cache.py`). Reduces OpenWeatherMap API calls for repeated queries.
+- **Retry / backoff** — Weather API calls use exponential backoff (3 attempts, 1s base delay) on failure (`utils/retry.py`). Helps with transient errors and rate limits.
+- **Observability** — In-memory metrics record tool call counts and latency (`utils/metrics.py`). Call `utils.metrics.get_metrics()` for a snapshot; `log_metrics_summary()` logs a summary. Tools record via `record_tool_call(name, elapsed_ms)`.
+- **Secrets** — API keys are read through `utils/secrets.get_secret()` so production can plug in a secrets manager. Default: `os.getenv`. Set `utils.secrets.set_secrets_provider(provider)` at startup to use e.g. AWS Secrets Manager.
+- **Tool schema validation** — Date and time for calendar reminders are validated with `utils/validation.py` (`validate_date_yyyy_mm_dd`, `validate_time_hh_mm`) before calling the calendar API. Returns clear errors for invalid formats.

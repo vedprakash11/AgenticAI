@@ -19,7 +19,7 @@ class TTLCache:
     Not distributed; suitable for single-process scaling.
     """
 
-    __slots__ = ("_cache", "_ttl_seconds", "_lock")
+    __slots__ = ("_cache", "_ttl_seconds", "_max_size", "_lock")
 
     def __init__(self, ttl_seconds: float = 600, max_size: int = 100) -> None:
         """
