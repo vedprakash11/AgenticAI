@@ -316,7 +316,7 @@ graph_builder.add_conditional_edges(
 graph_builder.add_edge("tools", "groqchatbot")
 
 # Prevent infinite tool loops; ensure graph finishes and returns
-graph = graph_builder.compile(recursion_limit=20)
+graph = graph_builder.compile()
 
 
 def run_cli() -> None:

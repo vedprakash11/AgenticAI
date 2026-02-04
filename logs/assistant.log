@@ -1,0 +1,157 @@
+2026-02-05 03:44:58 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-02-05 03:44:58 | INFO | tools.base | tool_invocation
+2026-02-05 03:44:58 | INFO | tools.base | tool_success
+2026-02-05 03:44:58 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-02-05 03:45:49 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-02-05 03:45:49 | INFO | tools.base | tool_invocation
+2026-02-05 03:45:50 | INFO | tools.base | tool_success
+2026-02-05 03:45:50 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-02-05 03:46:03 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-02-05 03:46:03 | INFO | groq._base_client | Retrying request to /openai/v1/chat/completions in 8.000000 seconds
+2026-02-05 03:46:12 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-02-05 03:46:30 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-02-05 03:46:30 | INFO | groq._base_client | Retrying request to /openai/v1/chat/completions in 10.000000 seconds
+2026-02-05 03:46:41 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-02-05 03:46:41 | INFO | tools.base | tool_invocation
+2026-02-05 03:46:42 | INFO | tools.base | tool_success
+2026-02-05 03:46:42 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-02-05 03:46:42 | INFO | groq._base_client | Retrying request to /openai/v1/chat/completions in 30.000000 seconds
+2026-02-05 03:47:12 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-02-05 03:48:00 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-02-05 03:48:00 | INFO | tools.base | tool_invocation
+2026-02-05 03:48:01 | INFO | tools.base | tool_success
+2026-02-05 03:48:01 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-02-05 03:48:01 | INFO | groq._base_client | Retrying request to /openai/v1/chat/completions in 17.000000 seconds
+2026-02-05 03:48:19 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-02-05 03:49:07 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-02-05 03:49:07 | INFO | tools.base | tool_invocation
+2026-02-05 03:49:07 | INFO | tools.base | tool_success
+2026-02-05 03:49:07 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-02-05 03:49:07 | INFO | groq._base_client | Retrying request to /openai/v1/chat/completions in 20.000000 seconds
+2026-02-05 03:49:27 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-02-05 03:50:05 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-02-05 03:50:05 | INFO | tools.base | tool_invocation
+2026-02-05 03:50:05 | INFO | tools.base | tool_success
+2026-02-05 03:50:05 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-02-05 03:50:05 | INFO | groq._base_client | Retrying request to /openai/v1/chat/completions in 10.000000 seconds
+2026-02-05 03:50:16 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-02-05 03:50:29 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-02-05 03:50:36 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-02-05 03:50:36 | INFO | groq._base_client | Retrying request to /openai/v1/chat/completions in 4.000000 seconds
+2026-02-05 03:50:40 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-02-05 03:51:41 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-02-05 03:51:41 | INFO | tools.base | tool_invocation
+2026-02-05 03:51:41 | INFO | tools.base | tool_success
+2026-02-05 03:51:41 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-02-05 03:51:46 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-02-05 03:51:46 | INFO | groq._base_client | Retrying request to /openai/v1/chat/completions in 16.000000 seconds
+2026-02-05 03:52:02 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-02-05 03:53:44 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-02-05 03:53:44 | INFO | tools.base | tool_invocation
+2026-02-05 03:53:44 | INFO | tools.base | tool_success
+2026-02-05 03:53:44 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-02-05 03:55:02 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-02-05 03:55:02 | INFO | tools.base | tool_invocation
+2026-02-05 03:55:03 | INFO | tools.base | tool_success
+2026-02-05 03:55:03 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-02-05 03:55:36 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 400 Bad Request"
+2026-02-05 03:56:19 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-02-05 03:56:28 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-02-05 03:57:04 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-02-05 03:57:04 | INFO | tools.base | tool_invocation
+2026-02-05 03:57:05 | INFO | tools.base | tool_success
+2026-02-05 03:57:05 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-02-05 03:57:05 | INFO | groq._base_client | Retrying request to /openai/v1/chat/completions in 5.000000 seconds
+2026-02-05 03:57:10 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-02-05 03:57:22 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-02-05 03:57:22 | INFO | groq._base_client | Retrying request to /openai/v1/chat/completions in 16.000000 seconds
+2026-02-05 03:57:38 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-02-05 03:58:52 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-02-05 03:58:52 | INFO | tools.base | tool_invocation
+2026-02-05 03:58:52 | INFO | tools.base | tool_success
+2026-02-05 03:58:53 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-02-05 03:58:58 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-02-05 03:58:58 | INFO | groq._base_client | Retrying request to /openai/v1/chat/completions in 21.000000 seconds
+2026-02-05 03:59:19 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-02-05 03:59:19 | INFO | tools.base | tool_invocation
+2026-02-05 03:59:20 | INFO | tools.base | tool_success
+2026-02-05 03:59:20 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-02-05 03:59:20 | INFO | groq._base_client | Retrying request to /openai/v1/chat/completions in 32.000000 seconds
+2026-02-05 03:59:52 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-02-05 04:00:17 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-02-05 04:00:17 | INFO | groq._base_client | Retrying request to /openai/v1/chat/completions in 9.000000 seconds
+2026-02-05 04:00:26 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-02-05 04:00:32 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-02-05 04:00:32 | INFO | groq._base_client | Retrying request to /openai/v1/chat/completions in 28.000000 seconds
+2026-02-05 04:01:01 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-02-05 04:01:01 | INFO | tools.base | tool_invocation
+2026-02-05 04:01:01 | INFO | tools.base | tool_success
+2026-02-05 04:01:01 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-02-05 04:01:01 | INFO | groq._base_client | Retrying request to /openai/v1/chat/completions in 49.000000 seconds
+2026-02-05 04:01:40 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 400 Bad Request"
+2026-02-05 04:03:09 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-02-05 04:03:09 | INFO | tools.base | tool_invocation
+2026-02-05 04:03:10 | INFO | tools.base | tool_success
+2026-02-05 04:03:10 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-02-05 04:03:29 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-02-05 04:03:29 | INFO | groq._base_client | Retrying request to /openai/v1/chat/completions in 3.000000 seconds
+2026-02-05 04:03:33 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 400 Bad Request"
+2026-02-05 04:04:09 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-02-05 04:04:09 | INFO | tools.base | tool_invocation
+2026-02-05 04:04:10 | INFO | tools.base | tool_success
+2026-02-05 04:04:10 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-02-05 04:04:10 | INFO | groq._base_client | Retrying request to /openai/v1/chat/completions in 23.000000 seconds
+2026-02-05 04:04:33 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-02-05 04:05:38 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 400 Bad Request"
+2026-02-05 04:06:33 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 400 Bad Request"
+2026-02-05 04:09:42 | INFO | core.assistant | Graph image written to agent_graph.png
+2026-02-05 04:09:49 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 400 Bad Request"
+2026-02-05 04:09:49 | ERROR | core.assistant | CLI invoke failed
+Traceback (most recent call last):
+  File "C:\Users\vedpr\Downloads\AgenticAI\core\assistant.py", line 84, in run_cli
+    result = graph.invoke({"messages": messages})
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\vedpr\Downloads\AgenticAI\agents\Lib\site-packages\langgraph\pregel\main.py", line 3071, in invoke
+    for chunk in self.stream(
+  File "C:\Users\vedpr\Downloads\AgenticAI\agents\Lib\site-packages\langgraph\pregel\main.py", line 2646, in stream
+    for _ in runner.tick(
+  File "C:\Users\vedpr\Downloads\AgenticAI\agents\Lib\site-packages\langgraph\pregel\_runner.py", line 167, in tick
+    run_with_retry(
+  File "C:\Users\vedpr\Downloads\AgenticAI\agents\Lib\site-packages\langgraph\pregel\_retry.py", line 42, in run_with_retry
+    return task.proc.invoke(task.input, config)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\vedpr\Downloads\AgenticAI\agents\Lib\site-packages\langgraph\_internal\_runnable.py", line 656, in invoke
+    input = context.run(step.invoke, input, config, **kwargs)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\vedpr\Downloads\AgenticAI\agents\Lib\site-packages\langgraph\_internal\_runnable.py", line 400, in invoke
+    ret = self.func(*args, **kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\vedpr\Downloads\AgenticAI\core\assistant.py", line 42, in chatbot_node
+    return {"messages": [llm_with_tools.invoke(messages_with_system)]}
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\vedpr\Downloads\AgenticAI\agents\Lib\site-packages\langchain_core\runnables\base.py", line 5691, in invoke
+    return self.bound.invoke(
+           ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\vedpr\Downloads\AgenticAI\agents\Lib\site-packages\langchain_core\language_models\chat_models.py", line 402, in invoke
+    self.generate_prompt(
+  File "C:\Users\vedpr\Downloads\AgenticAI\agents\Lib\site-packages\langchain_core\language_models\chat_models.py", line 1121, in generate_prompt
+    return self.generate(prompt_messages, stop=stop, callbacks=callbacks, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\vedpr\Downloads\AgenticAI\agents\Lib\site-packages\langchain_core\language_models\chat_models.py", line 931, in generate
+    self._generate_with_cache(
+  File "C:\Users\vedpr\Downloads\AgenticAI\agents\Lib\site-packages\langchain_core\language_models\chat_models.py", line 1233, in _generate_with_cache
+    result = self._generate(
+             ^^^^^^^^^^^^^^^
+  File "C:\Users\vedpr\Downloads\AgenticAI\agents\Lib\site-packages\langchain_groq\chat_models.py", line 621, in _generate
+    response = self.client.create(messages=message_dicts, **params)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\vedpr\Downloads\AgenticAI\agents\Lib\site-packages\groq\resources\chat\completions.py", line 461, in create
+    return self._post(
+           ^^^^^^^^^^^
+  File "C:\Users\vedpr\Downloads\AgenticAI\agents\Lib\site-packages\groq\_base_client.py", line 1242, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\vedpr\Downloads\AgenticAI\agents\Lib\site-packages\groq\_base_client.py", line 1044, in request
+    raise self._make_status_error_from_response(err.response) from None
+groq.BadRequestError: Error code: 400 - {'error': {'message': "Failed to call a function. Please adjust your prompt. See 'failed_generation' for more details.", 'type': 'invalid_request_error', 'code': 'tool_use_failed', 'failed_generation': '<function=add_calendar_reminder>{"title": "Meeting with John", "date": "2024-02-15", "time": "10:00", "description": "Discuss project progress"}'}}
+During task with name 'groqchatbot' and id 'a36196c9-67ca-4408-ecb5-0db8941cf6f9'

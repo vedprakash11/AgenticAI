@@ -3,15 +3,18 @@
 from __future__ import annotations
 
 import os
+import sys
 from pathlib import Path
 
 from dotenv import load_dotenv
 
 from utils.exceptions import ConfigError
 
-# Resolve project root (parent of this package)
-_PACKAGE_DIR = Path(__file__).resolve().parent
-PROJECT_ROOT = _PACKAGE_DIR.parent
+# Project root: when frozen (PyInstaller), use exe dir; else parent of utils/
+if getattr(sys, "frozen", False):
+    PROJECT_ROOT = Path(sys.executable).resolve().parent
+else:
+    PROJECT_ROOT = Path(__file__).resolve().parent.parent
 
 # Load .env from project root
 _ENV_PATH = PROJECT_ROOT / ".env"
@@ -48,6 +51,10 @@ USER_NAME = get_env("USER_NAME", "")
 # Paths (credentials and token under project root)
 CREDENTIALS_PATH = PROJECT_ROOT / "credentials.json"
 TOKEN_PATH = PROJECT_ROOT / "token.pkl"
+
+# Request size limits to avoid 429 (Groq TPM ~6K tokens)
+READ_FILE_MAX_CHARS = 4000
+MAX_MESSAGES_IN_CONTEXT = 12
 
 
 def require_groq_key() -> str:

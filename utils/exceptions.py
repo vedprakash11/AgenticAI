@@ -1,23 +1,23 @@
-"""Custom exceptions for the assistant. Fail gracefully; no raw stack traces to users."""
+"""Structured exceptions for the assistant. User-facing messages are safe."""
 
 from __future__ import annotations
 
 
 class AssistantError(Exception):
-    """Base exception for assistant-related errors."""
+    """Base for all assistant errors. Do not expose internals to users."""
 
-    def __init__(self, message: str, *args: object) -> None:
+    def __init__(self, message: str) -> None:
         self.message = message
-        super().__init__(message, *args)
+        super().__init__(message)
 
 
 class ConfigError(AssistantError):
-    """Raised when required configuration (env, credentials) is missing or invalid."""
-
-
-class CalendarError(AssistantError):
-    """Raised when calendar API or OAuth fails."""
+    """Missing or invalid configuration (e.g. API key, credentials)."""
 
 
 class ToolError(AssistantError):
-    """Raised when a tool execution fails (file not found, invalid input, etc.)."""
+    """Tool execution failed (file not found, invalid input, etc.)."""
+
+
+class CalendarError(AssistantError):
+    """Google Calendar API or OAuth error."""
