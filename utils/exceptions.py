@@ -1,10 +1,10 @@
-"""Structured exceptions for the assistant. User-facing messages are safe."""
+"""Application-specific exceptions. User-facing messages are safe; no internal leaks."""
 
 from __future__ import annotations
 
 
 class AssistantError(Exception):
-    """Base for all assistant errors. Do not expose internals to users."""
+    """Base for all assistant errors. Subclasses expose a safe .message to users."""
 
     def __init__(self, message: str) -> None:
         self.message = message
@@ -12,11 +12,11 @@ class AssistantError(Exception):
 
 
 class ConfigError(AssistantError):
-    """Missing or invalid configuration (e.g. API key, credentials)."""
+    """Missing or invalid configuration (e.g. API key, credentials path)."""
 
 
 class ToolError(AssistantError):
-    """Tool execution failed (file not found, invalid input, etc.)."""
+    """Tool execution failed (invalid input, file not found, permission denied, etc.)."""
 
 
 class CalendarError(AssistantError):
