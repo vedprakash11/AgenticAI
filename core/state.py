@@ -1,4 +1,4 @@
-"""Graph state for the assistant. Single source of truth for conversation state."""
+"""Graph state for the assistant. Single source of truth for message state."""
 
 from __future__ import annotations
 
@@ -9,6 +9,6 @@ from typing_extensions import TypedDict
 
 
 class State(TypedDict):
-    """Conversation state. Messages are appended via add_messages reducer."""
+    """Mutable conversation state. Messages are appended via add_messages."""
 
     messages: Annotated[list, add_messages]

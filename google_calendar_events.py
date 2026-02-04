@@ -1,7 +1,7 @@
 """
 Standalone script to sign in and cache Google Calendar token (token.pkl).
-Run once: python google_calendar_events.py — then the assistant can read events and add reminders.
-Delegates to integrations.google_calendar; uses config for paths.
+Run once to authorize; then the assistant can read events and add reminders.
+Delegates to integrations.google_calendar.
 """
 
 from __future__ import annotations
@@ -16,6 +16,7 @@ from integrations.google_calendar import fetch_upcoming_events, get_calendar_ser
 
 
 def main() -> None:
+    """Print upcoming events from primary calendar; token is cached on first run."""
     service = get_calendar_service()
     events = fetch_upcoming_events(service, max_results=20)
     if not events:

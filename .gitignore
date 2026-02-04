@@ -2,3 +2,5 @@
 credentials.json
 token.pkl
 logs/
+.pytest_cache/
+__pycache__/

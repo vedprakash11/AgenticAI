@@ -1,6 +1,6 @@
 """
-Google Calendar API: read events, add reminders, read holidays.
-Uses utils.config for paths and credentials; raises CalendarError on API/auth failures.
+Google Calendar integration: read events, add reminders, read holidays.
+Uses config for paths; raises CalendarError on API/auth failures.
 """
 
 from __future__ import annotations
@@ -23,9 +23,27 @@ from utils.exceptions import CalendarError
 
 SCOPES = ["https://www.googleapis.com/auth/calendar.events"]
 
+# Holiday calendar IDs (public country calendars)
+HOLIDAY_CALENDAR_IDS = {
+    "india": "en.indian#holiday@group.v.calendar.google.com",
+    "in": "en.indian#holiday@group.v.calendar.google.com",
+    "us": "en.usa#holiday@group.v.calendar.google.com",
+    "usa": "en.usa#holiday@group.v.calendar.google.com",
+    "uk": "en.uk#holiday@group.v.calendar.google.com",
+    "united kingdom": "en.uk#holiday@group.v.calendar.google.com",
+    "canada": "en.canadian#holiday@group.v.calendar.google.com",
+    "ca": "en.canadian#holiday@group.v.calendar.google.com",
+    "australia": "en.australian#holiday@group.v.calendar.google.com",
+    "au": "en.australian#holiday@group.v.calendar.google.com",
+    "germany": "en.german#holiday@group.v.calendar.google.com",
+    "de": "en.german#holiday@group.v.calendar.google.com",
+    "japan": "en.japanese#holiday@group.v.calendar.google.com",
+    "jp": "en.japanese#holiday@group.v.calendar.google.com",
+}
+
 
 def _load_credentials_dict() -> dict:
-    """Load OAuth client config from credentials.json or .env. Raises CalendarError if missing."""
+    """Load OAuth client config from credentials.json or .env."""
     if CREDENTIALS_PATH.exists():
         with open(CREDENTIALS_PATH, encoding="utf-8") as f:
             return json.load(f)
@@ -49,7 +67,7 @@ def _load_credentials_dict() -> dict:
 
 
 def _get_credentials() -> Credentials:
-    """Obtain valid credentials; use cached token or run OAuth flow. Writes token to TOKEN_PATH."""
+    """Obtain valid user credentials, using cached token or running OAuth flow."""
     creds = None
     if TOKEN_PATH.exists():
         with open(TOKEN_PATH, "rb") as f:
@@ -72,6 +90,7 @@ def get_calendar_service():
 
 
 def _format_event_time(start: dict, end: dict) -> str:
+    """Human-readable time range for an event (dateTime or all-day)."""
     if "dateTime" in start:
         return f"{start['dateTime']} – {end.get('dateTime', '')}"
     start_date = start.get("date", "?")
@@ -87,7 +106,10 @@ def fetch_upcoming_events(
     max_results: int = 50,
     time_min: str | None = None,
 ) -> list[dict]:
-    """Fetch upcoming events. Handles dateTime and all-day. Raises CalendarError on API failure."""
+    """
+    Fetch upcoming events from the given calendar.
+    Handles both dateTime and date (all-day) events.
+    """
     if time_min is None:
         time_min = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     try:
@@ -110,7 +132,8 @@ def fetch_upcoming_events(
         start = ev.get("start", {})
         end = ev.get("end", {})
         if "dateTime" in start:
-            start_display, end_display = start["dateTime"], end.get("dateTime", "")
+            start_display = start["dateTime"]
+            end_display = end.get("dateTime", "")
             is_all_day = False
         else:
             start_display = start.get("date", "")
@@ -130,31 +153,13 @@ def fetch_upcoming_events(
     return normalized
 
 
-HOLIDAY_CALENDAR_IDS = {
-    "india": "en.indian#holiday@group.v.calendar.google.com",
-    "in": "en.indian#holiday@group.v.calendar.google.com",
-    "us": "en.usa#holiday@group.v.calendar.google.com",
-    "usa": "en.usa#holiday@group.v.calendar.google.com",
-    "uk": "en.uk#holiday@group.v.calendar.google.com",
-    "united kingdom": "en.uk#holiday@group.v.calendar.google.com",
-    "canada": "en.canadian#holiday@group.v.calendar.google.com",
-    "ca": "en.canadian#holiday@group.v.calendar.google.com",
-    "australia": "en.australian#holiday@group.v.calendar.google.com",
-    "au": "en.australian#holiday@group.v.calendar.google.com",
-    "germany": "en.german#holiday@group.v.calendar.google.com",
-    "de": "en.german#holiday@group.v.calendar.google.com",
-    "japan": "en.japanese#holiday@group.v.calendar.google.com",
-    "jp": "en.japanese#holiday@group.v.calendar.google.com",
-}
-
-
 def fetch_holidays(
     service,
     country: str,
     time_min: str | None = None,
     time_max: str | None = None,
 ) -> list[dict]:
-    """Fetch public holidays for a country. Raises ValueError for unknown country, CalendarError on API failure."""
+    """Fetch public holidays for a country from Google's holiday calendar."""
     calendar_id = HOLIDAY_CALENDAR_IDS.get(country.strip().lower())
     if not calendar_id:
         supported = ", ".join(sorted(set(HOLIDAY_CALENDAR_IDS.keys())))
@@ -185,12 +190,15 @@ def fetch_holidays(
     events = events_result.get("items", [])
     normalized = []
     for ev in events:
-        start, end = ev.get("start", {}), ev.get("end", {})
+        start = ev.get("start", {})
+        end = ev.get("end", {})
         if "dateTime" in start:
-            start_display, end_display = start["dateTime"], end.get("dateTime", "")
+            start_display = start["dateTime"]
+            end_display = end.get("dateTime", "")
             is_all_day = False
         else:
-            start_display, end_display = start.get("date", ""), end.get("date", "")
+            start_display = start.get("date", "")
+            end_display = end.get("date", "")
             is_all_day = True
         normalized.append({
             "id": ev.get("id"),
@@ -215,7 +223,7 @@ def create_event(
     description: str | None = None,
     calendar_id: str = "primary",
 ) -> dict:
-    """Create a calendar event or all-day reminder. Raises CalendarError on API failure."""
+    """Create a calendar event (or all-day reminder). Returns created event dict."""
     body = {"summary": summary}
     if description:
         body["description"] = description
@@ -223,7 +231,8 @@ def create_event(
         body["start"] = {"date": start_date}
         try:
             dt = datetime.strptime(start_date, "%Y-%m-%d")
-            body["end"] = {"date": (dt + timedelta(days=1)).strftime("%Y-%m-%d")}
+            end_dt = dt + timedelta(days=1)
+            body["end"] = {"date": end_dt.strftime("%Y-%m-%d")}
         except ValueError:
             body["end"] = {"date": start_date}
     else:
@@ -238,6 +247,10 @@ def create_event(
         body["end"] = {"dateTime": end_dt.isoformat()}
     body["reminders"] = {"useDefault": False, "overrides": [{"method": "popup", "minutes": 10}]}
     try:
-        return service.events().insert(calendarId=calendar_id, body=body).execute()
+        return (
+            service.events()
+            .insert(calendarId=calendar_id, body=body)
+            .execute()
+        )
     except HttpError as e:
         raise CalendarError(f"Calendar API error: {e}") from e

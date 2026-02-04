@@ -1,4 +1,4 @@
-"""Shared utilities: configuration, exceptions, and logging."""
+"""Shared utilities: config, exceptions, logging."""
 
 from utils.config import (
     ASSISTANT_NAME,
@@ -9,20 +9,26 @@ from utils.config import (
     READ_FILE_MAX_CHARS,
     TOKEN_PATH,
     USER_NAME,
+    get_env,
+    require_groq_key,
 )
 from utils.exceptions import AssistantError, CalendarError, ConfigError, ToolError
+from utils.logging_config import setup_logging
 
 __all__ = [
     "ASSISTANT_NAME",
-    "USER_NAME",
+    "AssistantError",
+    "CalendarError",
+    "ConfigError",
+    "CREDENTIALS_PATH",
+    "get_env",
     "GROQ_API_KEY",
     "OPENAI_WEATHER_KEY",
     "PROJECT_ROOT",
-    "CREDENTIALS_PATH",
-    "TOKEN_PATH",
     "READ_FILE_MAX_CHARS",
-    "AssistantError",
-    "ConfigError",
+    "require_groq_key",
+    "setup_logging",
+    "TOKEN_PATH",
     "ToolError",
-    "CalendarError",
+    "USER_NAME",
 ]

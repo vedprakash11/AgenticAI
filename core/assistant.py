@@ -1,5 +1,5 @@
 """
-Build and run the assistant graph. Composes LLM, tools, and state; no tool implementations here.
+Build and run the assistant graph. No tool implementations; uses tools from registry.
 """
 
 from __future__ import annotations
@@ -14,30 +14,31 @@ from langgraph.prebuilt import ToolNode, tools_condition
 
 from core.prompts import build_system_instructions
 from core.state import State
-from tools import ALL_TOOLS
+from tools import get_all_tools
 from utils.config import ASSISTANT_NAME, USER_NAME, require_groq_key
 
 logger = logging.getLogger(__name__)
 
 
 def build_graph():
-    """
-    Compile the LangGraph: START -> chatbot <-> tools -> END.
-    Requires GROQ_API_KEY. Tools are bound to the LLM; ToolNode executes them.
-    """
+    """Compile the assistant graph: start -> chatbot <-> tools -> end."""
     require_groq_key()
+    tools = get_all_tools()
     llm = init_chat_model(
         model="llama-3.1-8b-instant",
         model_provider="groq",
         temperature=0.0,
     )
-    llm_with_tools = llm.bind_tools(ALL_TOOLS)
-    tool_node = ToolNode(ALL_TOOLS)
+    llm_with_tools = llm.bind_tools(tools)
+    tool_node = ToolNode(tools)
     system_instructions = build_system_instructions()
 
     def chatbot_node(state: State):
-        messages = [SystemMessage(content=system_instructions)] + list(state["messages"])
-        return {"messages": [llm_with_tools.invoke(messages)]}
+        messages_with_system = [
+            SystemMessage(content=system_instructions),
+            *list(state["messages"]),
+        ]
+        return {"messages": [llm_with_tools.invoke(messages_with_system)]}
 
     builder = StateGraph(State)
     builder.add_node("groqchatbot", chatbot_node)
@@ -53,12 +54,13 @@ def build_graph():
 
 
 def run_cli() -> None:
-    """Run the command-line chat loop. Writes graph image to agent_graph.png when possible."""
+    """CLI chat loop. Writes graph image to agent_graph.png when possible."""
     graph = build_graph()
     try:
         png_bytes = graph.get_graph().draw_mermaid_png()
-        (Path(__file__).resolve().parent.parent / "agent_graph.png").write_bytes(png_bytes)
-        logger.info("Graph image written to agent_graph.png")
+        out_path = Path(__file__).resolve().parent.parent / "agent_graph.png"
+        out_path.write_bytes(png_bytes)
+        logger.info("Graph image written to %s", out_path)
     except Exception as e:
         logger.debug("Could not write graph image: %s", e)
     greeting = f"Hi{f', {USER_NAME}' if USER_NAME else ''}! I'm {ASSISTANT_NAME}, your personal assistant."
@@ -86,6 +88,6 @@ def run_cli() -> None:
                 else str(last)
             )
             print(f"{ASSISTANT_NAME}:", reply)
-        except Exception as e:
+        except Exception:
             logger.exception("CLI invoke failed")
             print(f"{ASSISTANT_NAME}: Sorry, something went wrong. Please try again.")
