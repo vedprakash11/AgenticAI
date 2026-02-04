@@ -4,3 +4,8 @@ python-dotenv
 langchain_groq
 langchain>=0.3.0
 IPython
+
+# Google Calendar
+google-api-python-client>=2.100.0
+google-auth>=2.22.0
+google-auth-oauthlib>=1.1.0
